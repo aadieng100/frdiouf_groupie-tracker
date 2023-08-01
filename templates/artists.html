@@ -1,0 +1,16 @@
+{{template "layout"}}
+{{define "content"}}
+<section>
+    <h1>Artists</h1>
+    <div class="test">
+        {{range .}}
+        <a href="/artists/{{.Id}}" class="link-artist-photo">
+            <img src = {{.Image}}></img>
+            <div class="img-hover">
+                {{.Name}}
+            </div>
+        </a>
+        {{end}}
+    </div>
+</section>
+{{end}}
