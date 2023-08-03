@@ -4,7 +4,6 @@ import (
 	"groupie-tracker/data"
 	"groupie-tracker/helpers"
 	"groupie-tracker/models"
-	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -17,6 +16,10 @@ type error struct {
 }
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		ErrorHandler(http.StatusMethodNotAllowed, w, r)
+		return
+	}
 	if !helpers.IsValidRoute(r.URL.Path) {
 		ErrorHandler(http.StatusNotFound, w, r)
 		return
@@ -24,7 +27,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	err := data.GetArtists()
 	if err != nil {
-		// handle error
+		ErrorHandler(http.StatusInternalServerError, w, r)
 		return
 	}
 
@@ -43,8 +46,8 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 func AllArtistHandler(w http.ResponseWriter, r *http.Request) {
 	err := data.GetArtists()
 	if err != nil {
-		//handle error properly here
-		log.Fatal(err)
+		ErrorHandler(http.StatusInternalServerError, w, r)
+		return
 	}
 
 	err = helpers.RenderPage(w, "./templates/artists.html", data.Artists)
@@ -55,11 +58,10 @@ func AllArtistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
-
 	err := data.GetArtists()
 	if err != nil {
-		//handle error properly here
-		log.Fatal(err)
+		ErrorHandler(http.StatusInternalServerError, w, r)
+		return
 	}
 	id, err := strconv.Atoi(strings.TrimPrefix(r.URL.Path, "/artists/"))
 	if err != nil || id > len(data.Artists) {
@@ -68,7 +70,6 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := helpers.GetArtistFromId(id)
-
 	err = helpers.RenderPage(w, "./templates/artist.html", helpers.GetArtistDto(data))
 	if err != nil {
 		ErrorHandler(http.StatusNotFound, w, r)
@@ -78,6 +79,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	var text, description string
+
 	switch num {
 	case 405:
 		text = "Bad Method"
@@ -92,7 +94,9 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 		text = "Internal Server Error."
 		description = "Something unexpected happened on the server."
 	}
+
 	w.WriteHeader(num)
+	
 	err := helpers.RenderPage(w, "./templates/error.html", error{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
 	if err != nil {
 		http.Error(w, "Internal Server Error", 500)

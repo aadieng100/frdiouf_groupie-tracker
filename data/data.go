@@ -2,7 +2,6 @@ package data
 
 import (
 	"encoding/json"
-	"fmt"
 	"groupie-tracker/models"
 	"io/ioutil"
 	"net/http"
@@ -29,8 +28,6 @@ func GetArtists() error {
 
 	err = json.Unmarshal(content, &Artists)
 	if err != nil {
-		/// check this part
-		fmt.Println(err)
 		return err
 	}
 	return nil
@@ -54,6 +51,7 @@ func GetLocations() error {
 	}
 	return nil
 }
+
 
 func GetDates() error {
 	res, err := http.Get("https://groupietrackers.herokuapp.com/api/dates")
