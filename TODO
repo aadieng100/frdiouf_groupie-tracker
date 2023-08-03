@@ -1,0 +1,4 @@
++ Add a path checker for the endpoints on HomeHandler
+    /, /artists/, /events.
+
++ 

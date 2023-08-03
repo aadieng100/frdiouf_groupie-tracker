@@ -1,0 +1,10 @@
+{{template "layout"}}
+{{define "content"}}
+<section class="message">
+    <h1 id="msg">Oops!</h1>
+    <h2>Error {{ .ErrorNumber}} - {{ .ErrorData}}</h2>
+    <p>{{ .ErrorDescription}}</p>
+    <br>
+    <a href="/"><input type="submit" value="GO HOME" class="button-style" /></a>
+</section>
+{{end}}

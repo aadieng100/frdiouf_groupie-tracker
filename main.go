@@ -11,10 +11,6 @@ func main() {
 	mux.HandleFunc("/", handlers.HomeHandler)
 	mux.HandleFunc("/artists", handlers.AllArtistHandler)
 	mux.HandleFunc("/artists/", handlers.ArtistHandler)
-	// mux.HandleFunc("/locations", handlers.LocationsHandler)
-	// mux.HandleFunc("/dates", handlers.DatesHandler)
-	mux.HandleFunc("/events", handlers.EventsHandler)
-
 	fileserver := http.FileServer(http.Dir("./static"))
 
 	mux.Handle("/static/", http.StripPrefix("/static", fileserver))

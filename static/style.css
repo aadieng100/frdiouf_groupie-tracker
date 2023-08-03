@@ -1,4 +1,4 @@
-    * {
+* {
     margin: 0;
 }
 
@@ -13,8 +13,12 @@ section {
 }
 
 .gt-intro {
+    /* background-image: url(/static/lukas-bato-C6ni9uAva5I-unsplash.jpg);
+    background-size: cover;
+    background-position: center; */
     display: flex;
     flex-direction: row;
+    height: 30vh;
 }
 
 .test {
@@ -36,7 +40,7 @@ section {
     position: relative;
 }
 
-.img-hover {
+.img-hover, .about-concert{
     position: absolute;
     top: 0;
     left: 0;
@@ -52,18 +56,30 @@ section {
     display: none;
   }
 
+
 .link-artist-photo:hover .img-hover {
     display: flex;
 }
 
+.link-artist-photo:hover .about-concert {
+    display: flex;
+    font-size: 10px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-concert p{
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
 .tmp {
-    /* border: 1px solid white; */
     height: 600px;
     width: 900px;
     text-align: center;
 }
 
-nav, footer {
+nav {
     background-color: white;
     display: flex;
     flex-direction: row;
@@ -73,8 +89,9 @@ nav, footer {
     padding: 20px;
 }
 
-footer {
-    border-top: 2px solid #e1e1e1;
+nav a {
+    font-size: 20px;
+    font-weight:bolder;
 }
 
 .nav-links  a {
@@ -120,6 +137,41 @@ p {
     background-color: rgba(31, 32, 57, 0.5);
 }
 
+.pw-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 10px;
+    background-color: white;
+}
+
+.pw-container h2 {
+    width: 10px;
+    text-align: center;
+    text-justify: distribute-all-lines;
+}
+
+
+
+.home-banner {
+    /* background-image: url(/static/lukas-bato-C6ni9uAva5I-unsplash.jpg);
+    background-size: cover  ;
+    background-position: center; */
+    height: 10vh;
+    width: 100vw;
+}
+
+.dt-ct {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.home-preview {
+    background-color: white;
+}
+
 .banner {
     margin: 0 auto;
 }
@@ -136,6 +188,7 @@ p {
     height: 3px;
     margin-bottom: 10px;
 }
+
 .artist-info {
     margin: 10px;
     background-color:  #ffff;
@@ -158,9 +211,11 @@ p {
     text-transform: capitalize;
 }
 
-/* .artist-info h2 {
-    color: #1e1f38;
-} */
+.at-ct div {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
 
 .members, .events {
     background-color: #e9e9e9;
@@ -189,10 +244,46 @@ p {
     font-weight: bolder;
 }
 
+.event-info {
+    background-color: white;
+
+}
+
 .x {
     background-color: white;
     box-shadow: 0 8px 4px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
     padding: 10px;
     margin-bottom: 20px;
+}
+
+
+.logo-img {
+    size: 10px;
+}
+
+.at-ev-info {
+    border: 1px solid red;
+    margin: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.at-ev-info p {
+    margin: 10px;
+    color: black;
+}
+
+.message {
+    text-align: center;
+}
+
+#msg {
+    text-align: center  ;
+    font-size: 800%;
+	font-weight: 900    ;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	background-image: url('https://cdn.pixabay.com/photo/2018/12/29/08/08/background-3901037_1280.jpg');
 }

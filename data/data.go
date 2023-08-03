@@ -29,6 +29,7 @@ func GetArtists() error {
 
 	err = json.Unmarshal(content, &Artists)
 	if err != nil {
+		/// check this part
 		fmt.Println(err)
 		return err
 	}
