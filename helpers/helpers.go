@@ -135,7 +135,7 @@ func GetArtistDto(data models.Artist) models.ArtistDto {
 		Locations:    GetLocationsFromId(data.Id),
 		ConcertDates: GetDatesFromId(data.Id),
 		Relations:    GetRelationFromId(data.Id),
-		//Events:       GetEventsFromId(data.Id),
+		Events:       GetEventsFromId(data.Id),
 	}
 }
 

@@ -104,8 +104,7 @@ a {
 }
 
 a:hover {
-    text-decoration: underline;
-    /* color: #dd3333; */
+    color: #A5B4FC
 }
 
 a::after {
