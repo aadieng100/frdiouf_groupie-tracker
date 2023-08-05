@@ -1,24 +1,32 @@
-* {
+*{
     margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Manrope', sans-serif;
     font-size: 1em;
+    min-width: 350px;
+    min-height: 100vh;
     background-color: #1e1f38;
+    min-width: 350px;
 }
 
 section {
     padding: 80px;
+    text-align: center;
+    justify-content: center;
 }
 
 .gt-intro {
     /* background-image: url(/static/lukas-bato-C6ni9uAva5I-unsplash.jpg);
     background-size: cover;
     background-position: center; */
+    text-align: center;
     display: flex;
     flex-direction: row;
-    height: 30vh;
+    height: 100%;
 }
 
 .test {
@@ -136,7 +144,12 @@ p {
     background-color: rgba(31, 32, 57, 0.5);
 }
 
+.comment {
+    background-color: white;
+}
+
 .pw-container {
+    padding: 0;
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
@@ -144,13 +157,10 @@ p {
     background-color: white;
 }
 
-.pw-container h2 {
-    width: 10px;
+.comment h2 {
+    padding: 10px;
     text-align: center;
-    text-justify: distribute-all-lines;
 }
-
-
 
 .home-banner {
     /* background-image: url(/static/lukas-bato-C6ni9uAva5I-unsplash.jpg);
@@ -285,4 +295,16 @@ p {
 	-webkit-background-clip: text;
 	color: transparent;
 	background-image: url('https://cdn.pixabay.com/photo/2018/12/29/08/08/background-3901037_1280.jpg');
+}
+
+@media (max-width: 463px) {
+    .test {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    img{
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
 }

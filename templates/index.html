@@ -3,12 +3,13 @@
 <section class="gt-intro">
     <div>
         <h1>Groupie Tracker</h1>
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Tenetur reiciendis dolore molestiae aliquam ipsum dolorum nisi? Reprehenderit illum aperiam, quaerat modi dignissimos error nobis rerum optio in assumenda dolore exercitationem.</p>
+        <p>Groupi-Tracker is an innovative project management tool designed to streamline collaboration and boost productivity for your team. With its user-friendly interface and powerful features, Groupi-Tracker empowers you to effortlessly manage tasks, assign responsibilities, and track progress in real-time.</p>
     </div>
     <!-- <div class="tmp"></div> -->
 </section>
-<section class="pw-container">
+<div class="comment">
     <h2>Get information about you prefered artists</h2>
+<section class="pw-container">
    <div class="container">
     <div class="test">
         {{range .}}
@@ -21,22 +22,25 @@
         {{end}}
     </div>
 </section>
-<section class="pw-container">
+</div>
+<div class="comment">
     <h2>And their upcoming concerts</h2>
-   <div class="container">
-    <div class="test">
-        {{range .}}
-        <a class="link-artist-photo">
-            <img src = {{.Image}}></img>
-            <div class="about-concert">
-                <p>{{.Name}}</p>
-                <p>Date:{{index .ConcertDates 0}}</p>
-                <p>Location:{{index .Locations 0}}</p>
-            </div>
-        </a>
-        {{end}}
-    </div>
-</section>
+    <section class="pw-container">
+       <div class="container">
+        <div class="test">
+            {{range .}}
+            <a class="link-artist-photo">
+                <img src = {{.Image}}></img>
+                <div class="about-concert">
+                    <p>{{.Name}}</p>
+                    <p>Date:{{index .ConcertDates 0}}</p>
+                    <p>Location:{{index .Locations 0}}</p>
+                </div>
+            </a>
+            {{end}}
+        </div>
+    </section>
+</div>
 {{end}}
 
 
