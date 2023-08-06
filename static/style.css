@@ -307,4 +307,10 @@ p {
         max-width: 100%;
         margin-bottom: 10px;
     }
+    .members-list {
+        display: flex;
+        flex-direction: column;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-row-gap: 20px;
+      }
 }
