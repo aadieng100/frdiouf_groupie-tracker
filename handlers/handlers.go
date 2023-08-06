@@ -58,6 +58,10 @@ func AllArtistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
+	if !helpers.IsValidRoute(r.URL.Path) {
+		ErrorHandler(http.StatusNotFound, w, r)
+		return
+	}
 	err := data.GetArtists()
 	if err != nil {
 		ErrorHandler(http.StatusInternalServerError, w, r)
@@ -79,7 +83,6 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	var text, description string
-
 	switch num {
 	case 405:
 		text = "Bad Method"
@@ -96,40 +99,10 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.WriteHeader(num)
-	
+
 	err := helpers.RenderPage(w, "./templates/error.html", error{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
 	if err != nil {
 		http.Error(w, "Internal Server Error", 500)
 		return
 	}
 }
-
-// func LocationsHandler(w http.ResponseWriter, r *http.Request) {
-// // 	//locations := data.Locations
-// // 	if data.Locations.Index == nil {
-// // 		_ = data.GetLocations()
-// // 	}
-// // 	fmt.Fprintln(w, data.Locations)
-// // 	fmt.Fprintln(w, helpers.GetLocationsFromId(1))
-// // }
-
-// // func DatesHandler(w http.ResponseWriter, r *http.Request) {
-// // 	if data.Dates.Index == nil {
-// // 		_ = data.GetDates()
-// // 	}
-
-// // 	fmt.Fprintln(w, data.Dates)
-// // }
-
-// func EventsHandler(w http.ResponseWriter, r *http.Request) {
-// 	if data.Relations.Index == nil {
-// 		_ = data.GetRelations()
-// 	}
-// 	events := helpers.GetEvents(data.Relations)
-// 	err := helpers.RenderPage(w, "./templates/events.html", events)
-// 	if err != nil {
-// 		fmt.Println(err)
-// 		w.Write([]byte("Not found"))
-// 		return
-// 	}
-// }

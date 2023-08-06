@@ -3,7 +3,7 @@ package data
 import (
 	"encoding/json"
 	"groupie-tracker/models"
-	"io/ioutil"
+	"io"
 	"net/http"
 )
 
@@ -21,7 +21,7 @@ func GetArtists() error {
 	}
 	defer res.Body.Close()
 
-	content, err := ioutil.ReadAll(res.Body)
+	content, err := io.ReadAll(res.Body)
 	if err != nil {
 		return err
 	}
@@ -40,7 +40,7 @@ func GetLocations() error {
 	}
 	defer res.Body.Close()
 
-	content, err := ioutil.ReadAll(res.Body)
+	content, err := io.ReadAll(res.Body)
 	if err != nil {
 		return err
 	}
@@ -52,7 +52,6 @@ func GetLocations() error {
 	return nil
 }
 
-
 func GetDates() error {
 	res, err := http.Get("https://groupietrackers.herokuapp.com/api/dates")
 	if err != nil {
@@ -60,7 +59,7 @@ func GetDates() error {
 	}
 	defer res.Body.Close()
 
-	content, err := ioutil.ReadAll(res.Body)
+	content, err := io.ReadAll(res.Body)
 	if err != nil {
 		return err
 	}
@@ -79,7 +78,7 @@ func GetRelations() error {
 	}
 	defer res.Body.Close()
 
-	content, err := ioutil.ReadAll(res.Body)
+	content, err := io.ReadAll(res.Body)
 	if err != nil {
 		return err
 	}

@@ -111,14 +111,12 @@ func IsValidRoute(path string) bool {
 	homePattern := `^/$`
 	artistsPattern := `^/artists$`
 	artistsNumberPattern := `^/artists/([1-9]|[1-4][0-9]|5[0-2])$`
-	eventsPattern := `^/events$`
 
 	homeRegex := regexp.MustCompile(homePattern)
 	artistsRegex := regexp.MustCompile(artistsPattern)
 	artistsNumberRegex := regexp.MustCompile(artistsNumberPattern)
-	eventsRegex := regexp.MustCompile(eventsPattern)
 
-	if homeRegex.MatchString(path) || artistsRegex.MatchString(path) || artistsNumberRegex.MatchString(path) || eventsRegex.MatchString(path) {
+	if homeRegex.MatchString(path) || artistsRegex.MatchString(path) || artistsNumberRegex.MatchString(path) {
 		return true
 	}
 	return false
