@@ -33,8 +33,8 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	var artists []models.ArtistDto
 	for i := 1; i <= 4; i++ {
-		artist := helpers.GetArtistFromId(i)
-		artists = append(artists, helpers.GetArtistDto(artist))
+		artist := data.GetArtistFromId(i)
+		artists = append(artists, data.GetArtistDto(artist))
 	}
 	err = helpers.RenderPage(w, "./templates/index.html", artists)
 	if err != nil {
@@ -73,8 +73,8 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	data := helpers.GetArtistFromId(id)
-	err = helpers.RenderPage(w, "./templates/artist.html", helpers.GetArtistDto(data))
+	dat := data.GetArtistFromId(id)
+	err = helpers.RenderPage(w, "./templates/artist.html", data.GetArtistDto(dat))
 	if err != nil {
 		ErrorHandler(http.StatusNotFound, w, r)
 		return
