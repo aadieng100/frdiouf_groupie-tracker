@@ -14,7 +14,7 @@ RUN go build -o server
 
 
 # Expose a port for the Go application
-EXPOSE 8080
+EXPOSE 8000
 
 # Set metadata labels
 LABEL version="1.0" \
