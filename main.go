@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"groupie-tracker/handlers"
+	"log"
 	"net/http"
 )
 
@@ -20,6 +21,6 @@ func main() {
 	err := http.ListenAndServe(":8080", mux)
 
 	if err != nil {
-		return
+		log.Fatal(err)
 	}
 }

@@ -39,7 +39,6 @@ func GetArtistFromId(id int) models.Artist {
 	artists := Artists
 	if artists == nil {
 		_ = GetArtists()
-		// Handle error here
 	}
 
 	var data models.Artist

@@ -24,10 +24,8 @@
             <div class="rub"></div>
             <h2><i class="fas fa-calendar-alt section-icon"></i> Events</h2>
             {{range .Events}}
-            <!-- addd proper name and styling to the class -->
             <div class="x">
                 <p class="ct-country">{{.Country}}</p>
-                <!-- <span class="material-symbols-outlined">location_on</span> -->
                 <p class="ct-city">{{.City}}</p>
                 {{range .Dates}}
                 <p class="ct-date">{{.}}</p>
